@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Job Tracker</title>
+</head>
+<body>
+    <h1>My Job Applications</h1>
+
+    <table border="1">
+        <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Date applied</th>
+        </tr>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.company }}</td>
+            <td>{{ app.role }}</td>
+            <td>{{ app.get_status_display }}</td>
+            <td>{{ app.date_applied }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No applications yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
