@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Application
 from .forms import ApplicationForm
 
@@ -15,4 +15,16 @@ def application_create(request):
             return redirect('application_list')
     else:
         form = ApplicationForm()
+    return render(request, 'applications/application_form.html', {'form': form})
+
+
+def application_update(request,pk):
+    application = get_object_or_404(Application, pk=pk)
+    if request.method == 'POST':
+        form = ApplicationForm(request.POST, instance=application)
+        if form.is_valid():
+            form.save()
+            return redirect('application_list')
+    else:
+        form = ApplicationForm(instance=application)
     return render(request, 'applications/application_form.html', {'form': form})
