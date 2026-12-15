@@ -2,12 +2,14 @@
 <a href="{% url 'application_create' %}">+ Add job</a>
 
 <table border="1">
+
     <tr>
         <th>Company</th>
         <th>Role</th>
         <th>Status</th>
         <th>Date applied</th>
-        <th>Actions</th>
+        <th>Edit</th>
+        <th>Delete</th>
     </tr>
     {% for application in applications %}
     <tr>
@@ -16,10 +18,10 @@
         <td>{{ application.get_status_display }}</td>
         <td>{{ application.date_applied }}</td>
         <td><a href="{% url 'application_update' application.pk %}">Edit</a></td>
+        <td><a href="{% url 'application_delete' application.pk %}">Delete</a></td>
     </tr>
     {% empty %}
     <tr>
-        <td colspan="5">No applications yet.</td>
+        <td colspan="6">No applications yet.</td>
     </tr>
-    {% endfor %}
-</table>
+    {% endfor %}</table>

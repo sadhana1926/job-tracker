@@ -1,0 +1,12 @@
+<h1>Delete job?</h1>
+<p>Are you sure you want to delete
+    <strong>{{ application.role }}</strong>
+    at
+    <strong>{{ application.company }}</strong>?
+</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+</form>
+
+<a href="{% url 'application_list' %}">Cancel</a>
