@@ -1,4 +1,9 @@
 <h1>My Job Applications</h1>
+{{ user.username }}
+<form method="POST"  action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
 <a href="{% url 'application_create' %}">+ Add job</a>
 
 <table border="1">
