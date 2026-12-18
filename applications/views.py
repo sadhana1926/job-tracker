@@ -21,7 +21,7 @@ def application_create(request):
             return redirect('application_list')
     else:
         form = ApplicationForm()
-    return render(request, 'applications/application_form.html', {'form': form})
+    return render(request, 'applications/application_form.html', {'form': form, 'title':'Add Job'})
 
 @login_required
 def application_update(request,pk):
@@ -33,7 +33,7 @@ def application_update(request,pk):
             return redirect('application_list')
     else:
         form = ApplicationForm(instance=application)
-    return render(request, 'applications/application_form.html', {'form': form})
+    return render(request, 'applications/application_form.html', {'form': form, 'title':'Edit'})
 
 @login_required
 def application_delete(request, pk):
