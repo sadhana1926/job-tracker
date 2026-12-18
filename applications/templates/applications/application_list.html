@@ -1,3 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
 <h1>My Job Applications</h1>
 {{ user.username }}
 <form method="POST"  action="{% url 'logout' %}">
@@ -30,3 +32,4 @@
         <td colspan="6">No applications yet.</td>
     </tr>
     {% endfor %}</table>
+{% endblock %}
