@@ -8,8 +8,8 @@
 </p>
 <form method="post">
     {% csrf_token %}
-    <button type="submit">Yes, delete</button>
+    <button class="btn btn-danger" type="submit">Yes, delete</button>
 </form>
 
-<a href="{% url 'application_list' %}">Cancel</a>
+<a class="btn btn-secondary" href="{% url 'application_list' %}">Cancel</a>
 {% endblock %}

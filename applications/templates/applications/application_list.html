@@ -2,11 +2,11 @@
 {% block content %}
 <h1>My Job Applications</h1>
 {{ user.username }}
-<form method="POST"  action="{% url 'logout' %}">
+<form class = "mb-3" method="POST"  action="{% url 'logout' %}">
     {% csrf_token %}
-    <button type="submit">Logout</button>
+    <button class="btn btn-outline-secondary btn-sm" type="submit">Logout</button>
 </form>
-<a href="{% url 'application_create' %}">+ Add job</a>
+<a class="btn btn-primary" href="{% url 'application_create' %}">+ Add job</a>
 
 <table class="table table-bordered">
 
@@ -24,8 +24,8 @@
         <td>{{ application.role }}</td>
         <td>{{ application.get_status_display }}</td>
         <td>{{ application.date_applied }}</td>
-        <td><a href="{% url 'application_update' application.pk %}">Edit</a></td>
-        <td><a href="{% url 'application_delete' application.pk %}">Delete</a></td>
+        <td><a class="btn btn-sm btn-outline-primary" href="{% url 'application_update' application.pk %}">Edit</a></td>
+        <td><a class="btn btn-sm btn-outline-danger" href="{% url 'application_delete' application.pk %}">Delete</a></td>
     </tr>
     {% empty %}
     <tr>
