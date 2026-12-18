@@ -9,4 +9,4 @@ class ApplicationForm(forms.ModelForm):
             'company', 'role', 'location', 'job_link',
             'status', 'date_applied', 'notes',
         ]
-
+        widgets = {'date_applied': forms.DateInput(attrs={'type': 'date'})}

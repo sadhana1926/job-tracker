@@ -7,7 +7,7 @@ from .forms import ApplicationForm
 
 @login_required
 def application_list(request):
-    applications = Application.objects.all().order_by('-date_applied')
+    applications = Application.objects.filter(owner=request.user).order_by('-date_applied')
     return render(request, 'applications/application_list.html', {'applications': applications})
 
 @login_required
@@ -15,7 +15,9 @@ def application_create(request):
     if request.method == 'POST':
         form = ApplicationForm(request.POST)
         if form.is_valid():
-            form.save()
+            application = form.save(commit=False)
+            application.owner = request.user
+            application.save()
             return redirect('application_list')
     else:
         form = ApplicationForm()
@@ -23,7 +25,7 @@ def application_create(request):
 
 @login_required
 def application_update(request,pk):
-    application = get_object_or_404(Application, pk=pk)
+    application = get_object_or_404(Application, pk=pk, owner=request.user)
     if request.method == 'POST':
         form = ApplicationForm(request.POST, instance=application)
         if form.is_valid():
@@ -35,7 +37,7 @@ def application_update(request,pk):
 
 @login_required
 def application_delete(request, pk):
-    application = get_object_or_404(Application, pk=pk)
+    application = get_object_or_404(Application, pk=pk, owner=request.user)
     if request.method == 'POST':
         application.delete()
         return redirect('application_list')
