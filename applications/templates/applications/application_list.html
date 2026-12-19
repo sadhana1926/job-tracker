@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 <h1>My Job Applications</h1>
-{{ user.username }}
+<p class="fs-5">Welcome, <strong>{{ user.username }}</strong>!</p>
 <form class = "mb-3" method="POST"  action="{% url 'logout' %}">
     {% csrf_token %}
     <button class="btn btn-outline-secondary btn-sm" type="submit">Logout</button>
